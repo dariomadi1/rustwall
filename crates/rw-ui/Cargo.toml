@@ -1,0 +1,20 @@
+[package]
+name = "rw-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustwall-ui"
+path = "src/main.rs"
+
+[dependencies]
+rw-core = { workspace = true }
+rw-proc = { workspace = true }
+rw-enforce = { workspace = true }
+rw-geo = { workspace = true }
+serde_json = { workspace = true }
+eframe = { version = "=0.35.0", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+egui = "=0.35.0"
+tray-icon = { version = "=0.24.1", default-features = false }
+muda = { version = "=0.19.3", default-features = false }

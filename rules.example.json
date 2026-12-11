@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "default_action": "ask",
+  "rules": [
+    {
+      "id": "allow-safari-https",
+      "comment": "Permit Safari to reach HTTPS endpoints.",
+      "action": "allow",
+      "direction": "outgoing",
+      "priority": "regular",
+      "process": { "name": "Safari" },
+      "remote": { "port": { "single": 443 }, "protocol": "tcp" }
+    },
+    {
+      "id": "block-telemetry-suffix",
+      "comment": "Deny any subdomain of a tracking domain.",
+      "action": "deny",
+      "direction": "outgoing",
+      "priority": "high",
+      "remote": {
+        "host": { "kind": "suffix", "value": "*.tracking.example" },
+        "port": { "single": 443 },
+        "protocol": "tcp"
+      }
+    },
+    {
+      "id": "block-link-local-metadata",
+      "comment": "Cloud instance metadata endpoint.",
+      "action": "deny",
+      "direction": "outgoing",
+      "priority": "extra_high",
+      "remote": { "ip": "169.254.169.254/32" }
+    },
+    {
+      "id": "deny-private-range-example",
+      "comment": "Example CIDR rule: block a private range.",
+      "enabled": false,
+      "action": "deny",
+      "direction": "outgoing",
+      "priority": "regular",
+      "remote": { "ip": "10.99.0.0/16", "port": { "range": [1, 65535] } }
+    }
+  ]
+}

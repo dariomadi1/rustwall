@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "default_action": "ask",
+  "rules": [
+    {
+      "id": "deny-by-designer-requirement",
+      "action": "deny",
+      "priority": "high",
+      "direction": "outgoing",
+      "comment": "Full Designer Requirement, parsed by Security.framework",
+      "process": {
+        "requirement": "anchor apple generic and certificate leaf[subject.OU] = \"NAN929V4UM\""
+      }
+    }
+  ]
+}

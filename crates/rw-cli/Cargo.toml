@@ -1,0 +1,16 @@
+[package]
+name = "rw-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rustwall"
+path = "src/main.rs"
+
+[dependencies]
+rw-core = { workspace = true }
+rw-proc = { workspace = true }
+rw-enforce = { workspace = true }
+rw-dns = { workspace = true }
+serde_json = { workspace = true }

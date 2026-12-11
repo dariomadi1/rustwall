@@ -1,0 +1,19 @@
+# Build artifacts
+/target/
+/dist/
+
+# macOS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local backups, audit notes, and temporary scratch scripts
+/_backup_pre_review_*/
+/RUSTWALL_AUDIT.md
+/scripts/patch_*.py
+
+# Runtime state & atomic backup files
+*.bak
+*.corrupt-*
+*.tmp-*

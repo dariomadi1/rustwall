@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "default_action": "ask",
+  "rules": [
+    { "id": "deny-chrome-team", "action": "deny", "priority": "high", "direction": "outgoing",
+      "comment": "Block by signing team, the way the reference product does",
+      "process": { "team_id": "EQHXZ8M8AV" },
+      "remote": { "port": { "single": 5228 } } }
+  ]
+}

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rw-core",
+    "crates/rw-proc",
+    "crates/rw-enforce",
+    "crates/rw-cli",
+    "crates/rw-ui",
+    "crates/rw-geo",
+    "crates/rw-dns",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+rw-core = { path = "crates/rw-core" }
+rw-proc = { path = "crates/rw-proc" }
+rw-enforce = { path = "crates/rw-enforce" }
+rw-geo = { path = "crates/rw-geo" }
+rw-dns = { path = "crates/rw-dns" }

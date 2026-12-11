@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Root agent for rustwall.
+
+  Install:
+    sudo install -d /usr/local/libexec /var/db/rustwall
+    sudo install -d -o "$USER" /usr/local/etc/rustwall
+    sudo install -m 755 target/release/rustwall /usr/local/libexec/rustwall
+    sudo install -m 644 -o "$USER" rules.json /usr/local/etc/rustwall/rules.json
+    sudo install -m 644 packaging/com.rustwall.agent.plist /Library/LaunchDaemons/
+    sudo launchctl bootstrap system /Library/LaunchDaemons/com.rustwall.agent.plist
+
+  Remove:
+    sudo launchctl bootout system/com.rustwall.agent
+    sudo rm /Library/LaunchDaemons/com.rustwall.agent.plist
+
+  The rules file is owned by your user so the app can edit it; the watcher
+  reloads it automatically whenever it changes. The app finds it through the
+  health report in /var/db/rustwall/status.json and edits that file instead of
+  ~/.rustwall/rules.json once the daemon is running.
+
+  Note: the enforce flag loads the pf anchor whenever the plan changes and needs
+  root, which is why this is a LaunchDaemon rather than a login item.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.rustwall.agent</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/libexec/rustwall</string>
+        <string>watch</string>
+        <string>--rules</string>
+        <string>/usr/local/etc/rustwall/rules.json</string>
+        <string>--state</string>
+        <string>/var/db/rustwall/state.json</string>
+        <string>--interval</string>
+        <string>2</string>
+        <string>--status-file</string>
+        <string>/var/db/rustwall/status.json</string>
+        <string>--enforce</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>/var/log/rustwall.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/rustwall.log</string>
+</dict>
+</plist>

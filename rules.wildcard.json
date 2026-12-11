@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "default_action": "ask",
+  "rules": [
+    { "id": "deny-wildcard-range", "action": "deny", "priority": "high", "direction": "outgoing",
+      "comment": "Wildcard address form, as the reference endpoint editor accepts",
+      "remote": { "ip": "127.*.*.*" } }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "default_action": "ask",
+  "rules": [
+    { "id": "deny-specific-host", "action": "deny", "priority": "extra_high", "direction": "outgoing",
+      "comment": "Demonstration: block one observed destination",
+      "remote": { "ip": "43.169.32.32/32", "port": { "single": 443 }, "protocol": "tcp" } },
+    { "id": "deny-chrome-5228", "action": "deny", "priority": "high", "direction": "outgoing",
+      "process": { "name": "Google Chrome Helper*" },
+      "remote": { "port": { "single": 5228 } } }
+  ]
+}
